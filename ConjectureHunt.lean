@@ -1,0 +1,2 @@
+import ConjectureHunt.Defs
+import ConjectureHunt.Friendship

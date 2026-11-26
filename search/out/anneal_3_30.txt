@@ -1,0 +1,2 @@
+r=3 n=30 it=4 best=-1
+r=3 n=30 it=7 best=0
