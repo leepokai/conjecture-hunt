@@ -1,0 +1,16 @@
+format <2,3,3> best_rank 15 verified 1 steps 101662 time 0.0s
+1c e8 1b
+38 c0 28
+8 1e4 2a
+2d 2d 10
+12 1b 8
+1a 23 19
+18 e0 33
+7 28 14
+1 2a 15
+1b 2b 11
+24 1ad a
+28 1c0 30
+4 a8 f
+2c 1ed 1a
+2 38 c

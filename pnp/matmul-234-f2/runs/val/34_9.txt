@@ -1,0 +1,21 @@
+format <2,3,4> best_rank 20 verified 1 steps 201604 time 0.0s
+3f c0 20
+24 c0c 11
+2 585 c3
+30 f95 a0
+1a f2f a6
+6 505 50
+8 f2e aa
+2d cc 88
+1b f0f 4
+25 d0c 99
+12 f3f a2
+5 d05 cc
+5 d5 30
+20 495 33
+18 f25 c
+1d f05 ac
+2d fc0 a8
+22 595 93
+1 d0d 55
+7 d0 30

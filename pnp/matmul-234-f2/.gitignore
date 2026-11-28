@@ -1,0 +1,11 @@
+ext/
+.venv/
+lb/cnf/
+lb/runs/**/*.cnf
+*.drat
+*.lrat
+flipgraph
+lb/flipgen
+__pycache__/
+lb/runs/**/*.out
+lb/runs/**/*.info
