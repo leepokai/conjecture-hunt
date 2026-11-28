@@ -68,6 +68,17 @@ What this repo adds is a **kernel-checked proof for the whole infinite family** 
 
 Negative results are still useful: they rule out small counterexamples for the open ones.
 
+## Side survey: other finite-computation problems (`ai-math-survey/`)
+
+This is separate from the graph-conjecture hunt. Details are in [`ai-math-survey/README.md`](ai-math-survey/README.md).
+**No open problem is solved here.**
+
+| Problem | What we did | Result |
+|---|---|---|
+| Erdős #993 (trees have unimodal independence polynomials), open | exact centroid-decomposition DP + C++ checker, independent brute-force enumerator for n = 26, 27 | **all trees on ≤ 32 vertices are unimodal**; non-log-concave trees counted per n (incl. 7 polys at n = 29) |
+| Spin-½ chain integrability (Reshetikhin condition) | sympy Gröbner screen + numerical 3-local-charge test | reproduces known classifications; found and fixed a blind spot of the Gröbner screen (field commuting with H) |
+| Schur numbers S(4) = 44, WS(4) ≥ 66 | SAT (CaDiCaL) + independent checker | known values reproduced; n = 45 UNSAT without a DRAT certificate |
+
 ## Layout
 
 ```
@@ -78,6 +89,7 @@ search/check.py                 TxGraffiti Conjectures 1–4 over graph6 input
 search/wow.py                   WOWII conjectures (induced forests/trees, path cover, Ham. path, …)
 search/c3_anneal.py             annealing search for Conjecture 3 with exact CP-SAT evaluation
 search/out/                     raw search logs
+ai-math-survey/                 side survey: Erdős #993 trees, spin-chain integrability, Schur SAT
 ```
 
 ## Reproduce

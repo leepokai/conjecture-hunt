@@ -1,0 +1,106 @@
+[
+ {
+  "family": "XYZ + longitudinal field hz",
+  "n_conditions": 4,
+  "groebner_basis": [
+   "Jx*Jz*hz",
+   "Jy*Jz*hz"
+  ],
+  "factored_conditions_sample": [
+   "-16*Jz*hz*(Jx - Jy)",
+   "-8*Jz*hz*(Jx + Jy)",
+   "16*Jz*hz*(Jx - Jy)",
+   "8*Jz*hz*(Jx + Jy)"
+  ],
+  "integrable_locus": [
+   {
+    "Jx": "0",
+    "Jy": "0"
+   }
+  ]
+ },
+ {
+  "family": "Ising ZZ + transverse g X + longitudinal h Z",
+  "n_conditions": 2,
+  "groebner_basis": [
+   "g*h"
+  ],
+  "factored_conditions_sample": [
+   "-4*g*h",
+   "4*g*h"
+  ],
+  "integrable_locus": [
+   {
+    "g": "0"
+   },
+   {
+    "h": "0"
+   }
+  ]
+ },
+ {
+  "family": "XXZ + DM D(XY-YX) + hz",
+  "n_conditions": 4,
+  "groebner_basis": [
+   "Jz*hz"
+  ],
+  "factored_conditions_sample": [
+   "-16*I*Jz*hz*(D + I)",
+   "-16*I*Jz*hz*(D - I)",
+   "16*I*Jz*hz*(D + I)",
+   "16*I*Jz*hz*(D - I)"
+  ],
+  "integrable_locus": [
+   {
+    "Jz": "0"
+   },
+   {
+    "hz": "0"
+   }
+  ]
+ },
+ {
+  "family": "XXZ + transverse field hx",
+  "n_conditions": 4,
+  "groebner_basis": [
+   "hx"
+  ],
+  "factored_conditions_sample": [
+   "-4*hx*(3*Jz - 1)",
+   "-4*hx*(Jz - 3)",
+   "4*hx*(3*Jz - 1)",
+   "4*hx*(Jz - 3)"
+  ],
+  "integrable_locus": [
+   {
+    "hx": "0"
+   }
+  ]
+ },
+ {
+  "family": "Jx XX + Jz ZZ + a(XZ+ZX) + hx X (exploratory)",
+  "n_conditions": 7,
+  "groebner_basis": [
+   "-hx*(-Jx*Jz + a**2)",
+   "a*hx**2"
+  ],
+  "factored_conditions_sample": [
+   "-12*hx*(-Jx*Jz + a**2)",
+   "-4*hx*(-3*Jx*Jz + 3*a**2 + a*hx)",
+   "-4*hx*(-Jx*Jz + a**2)",
+   "12*hx*(-Jx*Jz + a**2)",
+   "4*a*hx**2",
+   "4*hx*(-3*Jx*Jz + 3*a**2 + a*hx)"
+  ],
+  "integrable_locus": [
+   {
+    "Jx": "0",
+    "a": "0"
+   },
+   {
+    "Jz": "0",
+    "a": "0"
+   }
+  ]
+ }
+]

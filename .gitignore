@@ -4,3 +4,7 @@
 ext/
 __pycache__/
 .DS_Store
+# ai-math-survey build artifacts / large intermediates
+ai-math-survey/erdos993/check993
+ai-math-survey/erdos993/brute993
+ai-math-survey/erdos993/data_*.bin
