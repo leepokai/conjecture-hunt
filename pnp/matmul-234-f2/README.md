@@ -6,13 +6,14 @@ Status date: 2026-11-28. Folder: `pnp/matmul-234-f2/` (branch `matmul-234-f2`, n
 
 | item | status |
 |---|---|
-| Original target: R_F₂(⟨2,3,4⟩) ∈ {19, 20} | **Already settled in 2026: = 20** (three independent preprints, see §1). So we switched targets, as the task instructed. |
-| New target: R_F₂(⟨2,4,4⟩) ∈ {25, 26} | **Still open.** Not solved here. |
-| New rigorous results (hand proofs, §3) | Lemma 1 (no tight row restriction), Lemma 2 (every row restriction has excess ≥ 2). Corollary: any decomposition of ⟨2,4,4⟩ of length ≤ 25 has **≥ 4 rank-2 first factors** and **≥ 4 rank-2 third factors**, and every row direction occurs at most 7 times. The same lemmas give a two-line replacement for the last step of D'Ambrosio's ⟨2,3,4⟩ proof (§3.4). |
-| Reduction (§3.5) | If R_F₂(T\|_{ker U₀}) ≥ 25 for **one** rank-2 form U₀, then R_F₂(⟨2,4,4⟩) = 26. We do not know whether this premise is true. |
-| Sanity checks | The lemma bounds were checked on 49 explicit optimal or near-optimal schemes of ⟨2,2,3⟩, ⟨2,2,4⟩, ⟨2,3,3⟩, ⟨2,3,4⟩ and ⟨2,4,4⟩: 0 violations, and the bounds are attained (`lb/validate.py`). |
-| Upper-bound search | Flip graph for ⟨2,4,4⟩ (4 × 2.5 h): best found 26, no 25 (§4). |
-| SAT calibration | Even with the lemmas and cube splitting, ⟨2,2,3⟩ at r = 10 needs minutes to ≥ 45 min per cube. Direct SAT for ⟨2,4,4⟩ at r = 25 is hopeless (§5). |
+| Original target R_F₂(⟨2,3,4⟩) ∈ {19,20} | **Already settled in 2026: = 20** (Yang arXiv:2609.14393; Tsyganov et al. arXiv:2609.22054; D'Ambrosio Zenodo 21895176). Switched target as instructed. |
+| **Independent machine-checked reproof of R_F₂(⟨2,3,4⟩) ≥ 20** (§3.6) | Done. New ingredients: row-restriction Lemmas 1–2 plus **two-sided substitution capacities**. All 56 cubes are UNSAT and **all 56 DRAT proofs are verified by drat-trim**. The chain ⟨2,2,2⟩≥7, ⟨2,2,3⟩≥11, ⟨2,2,4⟩≥14, ⟨2,3,3⟩≥15 is reproved the same way (51 more verified proofs). Each step uses only flattening and the earlier steps. |
+| New target R_F₂(⟨2,4,4⟩) ∈ {25,26} | **Still open. Not solved here.** |
+| New rigorous facts for ⟨2,4,4⟩ (§3) | Any decomposition of length ≤ 25 has no tight row restriction, every row restriction has excess ≥ 2, each row direction occurs ≤ 7 times, and there are **≥ 4 rank-2 first factors and ≥ 4 rank-2 third factors**. |
+| Reduction (§3.5) | If R(T\|_{ker U₀}) ≥ 25 for one rank-2 form U₀, then R_F₂(⟨2,4,4⟩) = 26. Whether the premise holds is unknown. |
+| Why ⟨2,4,4⟩ did not fall | The counting relaxation that kills ⟨2,3,4⟩ is SAT on 119/120 ⟨2,4,4⟩ cubes. The full Brent cubes did not finish in 20 min (sample, §5). |
+| Upper-bound search | Flip graph, 4 × 2.5 h: best 26, no rank-25 scheme. |
+| Sanity checks | Lemma bounds hold on 49 explicit schemes (0 violations, and the bounds are attained). Encoder unit tests: known schemes are SAT under all constraints. |
 
 ## 1. Literature check: ⟨2,3,4⟩ is settled
 
@@ -156,22 +157,36 @@ Proof files are not committed: CNF total ≈ 1.0 GB, DRAT ≈ 54 MB. They regene
 ## 4. Upper-bound search (heuristic, no claim)
 
 - `flipgraph.cpp` is a flip-graph random walk with reductions and plus-transitions. Every reported scheme is verified by full expansion.
-- ⟨2,4,4⟩, target 25: 4 seeds × 9000 s gave best rank 26. See `runs/244_seed*.out` and the log below.
-- Kauers–Moosbauer-type searches in the literature also stop at 26 over F₂. A rank-25 scheme is not expected.
+- ⟨2,4,4⟩, target 25: 4 seeds ran about 2.4 h each and were stopped by the harness time limit shortly before their 9000 s budget.
+  - Best per seed: 26, 26, 26, 27. No rank-25 scheme.
+  - The progress logs are `runs/244_seed*.err`. The final dumps are empty because the runs were killed.
+- Kauers–Moosbauer-type searches in the literature also stop at 26 over F₂.
 
 ## 5. SAT pipeline and calibration
 
-- `lb/enc2.py` encodes the Brent equations (Tseitin AND and chunked XOR) together with:
-  - a U-profile cube (n₁, n₂, n₃, k): terms grouped by the type of their first factor;
-  - lexicographic order within groups (sound, since a minimal decomposition has distinct terms);
-  - `--lemma 2`: the Lemma 2 cardinality bounds;
-  - `--cap`: substitution capacities from known ranks of ⟨1,a,b⟩ and ⟨2,a,b⟩.
-- Cube lists come from `lb/cubes.py`, with n_a ≤ r − mp − 2 by Lemma 2 and n₁ ≥ n₂ ≥ n₃ by GL₂ symmetry. Solver: kissat (git HEAD, built in `ext/`).
-- Calibration on ⟨2,2,3⟩, r = 10 (the known answer is UNSAT; HK 1971):
-  - Without cubes or lemmas: still running after 33 min, then stopped.
-  - With Lemma 2 cubes: 8 of 10 cubes UNSAT in 2–589 s; the 2 hardest cubes appear in the results log below.
-- ⟨2,4,4⟩ at r = 25 has about 5× more variables and 2048 cubic XOR equations. Extrapolating, direct SAT is many orders of magnitude out of reach.
-- A Tomar-style pipeline (orbit enumeration plus custom completion search, about 5·10⁵ vCPU·h for ⟨3,3,3⟩) would be needed, unless new mathematics (e.g. a proof that k ≤ 3) closes the gap.
+- Encoder `lb/enc2.py` (see §3.6). Cube list `lb/cubes.py`. Solver: kissat git HEAD. Proof checker: drat-trim.
+- **⟨2,2,3⟩, r = 10, calibration:**
+
+| method | result |
+|---|---|
+| plain Brent CNF | not finished after 36 min |
+| Lemma 2 cubes | 9/10 cubes solved, up to 1007 s; cube (2,2,2,4) not finished in 45 min |
+| Lemma 2 cubes + capacities | every cube ≤ 1 s |
+
+- **⟨2,4,4⟩, r = 25** (120 cubes):
+
+| run | result |
+|---|---|
+| counting relaxation (`--nobrent`) | SAT on 119 cubes; (7,7,7,4) not finished in 15 min |
+| full Brent + Lemma 2 + capacities, sample of 14 cubes, 20 min each | **all 14 timed out** |
+| full Brent, cube (7,7,7,4) | timed out after about 30 min |
+
+- CNF per cube: about 1.8·10⁶ variables and 5.8·10⁶ clauses.
+- **Estimate.** With the current method each cube needs well over 20 min, plausibly hours to days. That puts 120 cubes at an unknown cost, at least 10³ CPU·h, and quite possibly infeasible without finer splitting.
+- What would most likely finish it:
+  - (a) new capacities that bound k (rank-2 first factors) by ≤ 3, which together with §3.3 would give a counting proof like ⟨2,3,4⟩;
+  - (b) a proof of the premise of §3.5;
+  - (c) a Tomar-scale orbit-plus-completion search (about 10⁵ vCPU·h).
 
 ## 6. Reproduce
 
@@ -179,20 +194,25 @@ Proof files are not committed: CNF total ≈ 1.0 GB, DRAT ≈ 54 MB. They regene
 cd pnp/matmul-234-f2
 python3 -m venv .venv && .venv/bin/pip install python-sat pypdf
 (cd ext && git clone https://github.com/arminbiere/kissat && cd kissat && ./configure && make)
+(cd ext && git clone https://github.com/marijnheule/drat-trim && cd drat-trim && make)
 clang++ -O3 -o flipgraph flipgraph.cpp
-./flipgraph 2 4 4 26 120 7 3000000            # finds a verified rank-26 scheme
-cd lb && ../.venv/bin/python validate.py ../runs/val/*.txt ../runs/244_r26_*.txt   # lemma checks
-./runcubes.sh 2 3 10 2 t223_l2 "--lemma 2" 8 600                                  # SAT calibration
+cd lb
+../.venv/bin/python validate.py ../runs/val/*.txt ../runs/244_r26_*.txt            # Lemma 1-2 checks
+for c in "2 2 6 0 p222" "2 3 10 2 p223" "2 4 13 3 p224" "3 3 14 3 p233" "3 4 19 5 p234"; do
+  set -- ${=c}; ./runcubes.sh $1 $2 $3 $4 $5 "--lemma 2 --cap" 6 1800 proof; ./check_proofs.sh runs/$5
+done                                                                                 # ~5 min, ~1 GB CNF
+../.venv/bin/python unit_test.py 3 4 ../runs/val/34_1.txt /tmp/ut.cnf --cap --lemma 2 && ../ext/kissat/build/kissat -q /tmp/ut.cnf  # must be SAT
 ```
 
-`ext/`, `.venv/`, `lb/cnf/` and `*.drat` are git-ignored; no proof files are committed.
+`ext/`, `.venv/`, CNF/DRAT files and solver outputs are git-ignored. Hashes and sizes are in `lb/runs/p*/proofcheck.txt`.
 
 ## 7. What is proved vs. heuristic
 
-- **Proved (by hand, above):** Lemmas 1–2, Corollary 3.3, Remark 3.4 (conditional only on D'Ambrosio's Prop. 4), and Reduction 3.5 as an implication.
-- **Cited, not re-verified here:** R(⟨2,3,4⟩) = 20 (Yang; Tsyganov et al.; D'Ambrosio) and R(⟨2,4,4⟩) ≥ 25 (Yang).
-- **Heuristic only:** flip-graph failure to find 25; the flipgen probe of T₀; the SAT timing extrapolation.
-- **Not achieved:** a proof that R_F₂(⟨2,4,4⟩) = 26, or a rank-25 scheme.
-
-## Run log
-(appended below)
+- **Proved by hand:** Lemmas 1–2, Corollary 3.3, Remark 3.4, Reduction 3.5 (as an implication).
+- **Proved by computer:**
+  - R_F₂ of ⟨2,2,2⟩ ≥ 7, ⟨2,2,3⟩ ≥ 11, ⟨2,2,4⟩ ≥ 14, ⟨2,3,3⟩ ≥ 15, and ⟨2,3,4⟩ ≥ 20.
+  - Every cube has a drat-trim-verified UNSAT certificate, and the cube split is exhaustive (§3.6).
+  - Trusted base: the Python encoder (unit-tested), the substitution principle, and Lemmas 1–2.
+- **Cited, not re-verified:** R(⟨2,4,4⟩) ≥ 25 (Yang).
+- **Heuristic only:** no rank-25 scheme was found by the flip graph; the SAT timing data.
+- **Not achieved:** R_F₂(⟨2,4,4⟩) = 26, or a rank-25 scheme.
