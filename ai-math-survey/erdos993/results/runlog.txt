@@ -1,0 +1,8 @@
+N=25 seconds=3 {"N":25,"checks":116888572,"distinct_nonunimodal":0,"distinct_non_logconcave":0,"non_logconcave_polys":[],"nonunimodal_polys":[]}
+N=27 seconds=12 {"N":27,"checks":821711828,"distinct_nonunimodal":0,"distinct_non_logconcave":0,"non_logconcave_polys":[],"nonunimodal_polys":[]}
+N=28 seconds=35 {"N":28,"checks":2534791630,"distinct_nonunimodal":0,"distinct_non_logconcave":19,"non_logconcave_polys":[[1,28,351,2610,12851,44268,109825,198842,263007,251373
+N=29 seconds=82 {"N":29,"checks":5862942697,"distinct_nonunimodal":0,"distinct_non_logconcave":7,"non_logconcave_polys":[[1,29,378,2942,15309,56463,152520,307079,463793,523634,
+N=30 seconds=267 {"N":30,"checks":18178897432,"distinct_nonunimodal":0,"distinct_non_logconcave":121,"non_logconcave_polys":[[1,30,406,3285,17750,67740,188254,386951,591101,6678
+N=31 seconds=636 {"N":31,"checks":42520410556,"distinct_nonunimodal":0,"distinct_non_logconcave":159,"non_logconcave_polys":[[1,31,435,3665,20732,83397,246444,544841,908907,1144
+N=32 seconds=1787 {"N":32,"checks":132000484608,"distinct_nonunimodal":0,"distinct_non_logconcave":920,"non_logconcave_polys":[[1,32,465,4068,23944,100356,309144,712088,1235572,1
+DONE

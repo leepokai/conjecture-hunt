@@ -1,0 +1,122 @@
+{
+ "XXZ (Jz=0.6) + hz=0.7  [expected integrable]": {
+  "L6 (genuine3_rank, nullity)": [
+   1,
+   19
+  ],
+  "L7": [
+   1,
+   19
+  ]
+ },
+ "XYZ (1,0.7,0.4) hz=0  [integrable]": {
+  "L6 (genuine3_rank, nullity)": [
+   1,
+   18
+  ],
+  "L7": [
+   1,
+   18
+  ]
+ },
+ "XYZ (1,0.7,0.4) + hz=0.5  [expected NOT]": {
+  "L6 (genuine3_rank, nullity)": [
+   0,
+   17
+  ],
+  "L7": [
+   0,
+   17
+  ]
+ },
+ "XY (1,0.7,0) + hz=0.5  [free fermion, integrable]": {
+  "L6 (genuine3_rank, nullity)": [
+   2,
+   20
+  ],
+  "L7": [
+   2,
+   20
+  ]
+ },
+ "Ising ZZ + g=0.9 X  [integrable]": {
+  "L6 (genuine3_rank, nullity)": [
+   2,
+   20
+  ],
+  "L7": [
+   2,
+   20
+  ]
+ },
+ "Ising ZZ + g=0.9 X + h=0.4 Z  [NOT]": {
+  "L6 (genuine3_rank, nullity)": [
+   0,
+   17
+  ],
+  "L7": [
+   0,
+   17
+  ]
+ },
+ "XXX + hx=0.8  [integrable: SU(2)]": {
+  "L6 (genuine3_rank, nullity)": [
+   1,
+   19
+  ],
+  "L7": [
+   1,
+   19
+  ]
+ },
+ "XXZ (Jz=0.6) + hx=0.8  [NOT]": {
+  "L6 (genuine3_rank, nullity)": [
+   0,
+   17
+  ],
+  "L7": [
+   0,
+   17
+  ]
+ },
+ "XXZ + DM D=0.5 + hz=0.7  [integrable, twist]": {
+  "L6 (genuine3_rank, nullity)": [
+   1,
+   19
+  ],
+  "L7": [
+   1,
+   19
+  ]
+ },
+ "exploratory Jx=1,Jz=0.5,a=0.3,hx=0  [rotated XYZ]": {
+  "L6 (genuine3_rank, nullity)": [
+   2,
+   20
+  ],
+  "L7": [
+   2,
+   20
+  ]
+ },
+ "exploratory Jx=1,Jz=0.5,a=0.3,hx=0.6  [NOT per Groebner]": {
+  "L6 (genuine3_rank, nullity)": [
+   0,
+   17
+  ],
+  "L7": [
+   0,
+   17
+  ]
+ },
+ "exploratory rank-1: Jx=1,Jz=0.25,a=0.5,hx=0.6 (a^2=JxJz)": {
+  "L6 (genuine3_rank, nullity)": [
+   0,
+   17
+  ],
+  "L7": [
+   0,
+   17
+  ]
+ }
+}
