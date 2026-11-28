@@ -103,6 +103,56 @@ Status date: 2026-11-28. Folder: `pnp/matmul-234-f2/` (branch `matmul-234-f2`, n
 - Whether R(T₀) ≥ 25 holds is open. Our generic flip graph (`lb/flipgen.cpp`) did not find 24 for T₀ in 3 × 150 s.
 - That flip graph also failed to reach the known value 24 for a rank-1 hyperplane, so this is **not evidence** either way.
 
+### 3.6 Independent computer-checked proof of R_F₂(⟨2,3,4⟩) ≥ 20 (and of the smaller cases)
+
+We built a SAT pipeline (`lb/enc2.py`, flags `--lemma 2 --cap`) whose UNSAT certificates were all **checked with drat-trim**. It reproves the whole chain using only:
+- flattening ranks R(⟨1,a,b⟩) = ab and R(⟨2,1,b⟩) = 2b;
+- Lemmas 1–2;
+- the bounds proved by earlier steps of the chain itself.
+
+| format, r | cubes | all UNSAT | DRAT verified | max solve time | lower bounds used in capacities |
+|---|---|---|---|---|---|
+| ⟨2,2,2⟩, 6 | 1 | yes | 1/1 | 0 s | flattening only |
+| ⟨2,2,3⟩, 10 | 10 | yes | 10/10 | 1 s | + ⟨2,2,2⟩ ≥ 7 |
+| ⟨2,2,4⟩, 13 | 20 | yes | 20/20 | 1 s | + ⟨2,2,3⟩ ≥ 11 |
+| ⟨2,3,3⟩, 14 | 20 | yes | 20/20 | 0 s | + ⟨2,2,3⟩ ≥ 11 |
+| **⟨2,3,4⟩, 19** | 56 | yes | 56/56 | 1 s | + ⟨2,2,4⟩ ≥ 14, ⟨2,3,3⟩ ≥ 15 |
+
+So R_F₂(⟨2,3,4⟩) ≥ 20. With the Hopcroft–Kerr 20-term scheme (and our flip-graph schemes, verified by expansion), it equals 20. This is an independent route to the 2026 result.
+
+**What the CNF asserts for a cube (n₁,n₂,n₃,k).** There exist r terms with nonzero factors such that:
+- the Brent equations hold (Tseitin AND, chunked XOR);
+- the first n₁ terms have U = e₁⊗b, the next n₂ have U = e₂⊗b, the next n₃ have U = (1,1)⊗b, and the last k have rank U = 2;
+- terms are strictly lex-increasing inside each group;
+- `--lemma 2`: #{s : xᵀU_s = 0} ≤ r − mp − 2 and #{s : xᵀW_s = 0} ≤ r − mp − 2 for each x;
+- `--cap` (all instances of the substitution principle):
+  - #{s : xᵀU_s ∈ P} ≤ r − (m − dim P)p;
+  - #{s : xᵀW_s ∈ Q} ≤ r − m(p − dim Q);
+  - **two-sided capacities**: #{s : rowsp U_s ⊆ P or rowsp W_s ⊆ Q} ≤ r − R(⟨2, m − dim P, p − dim Q⟩). These restrict both the first and third arguments, to F₂²⊗P^⊥ and F₂²⊗Q^⊥.
+
+**Exhaustiveness.**
+- If R(T) ≤ r, there is a decomposition of length exactly r with nonzero factors and pairwise distinct terms. Take a minimal one and split terms u⊗v⊗w = u⊗v⊗w₁ + u⊗v⊗w₂ with fresh w₁ until the length is r.
+- Lemmas 1–2 and the capacities hold for every decomposition with nonzero factors; minimality is not used.
+- Every rank-1 U has one of the three directions. GL₂(F₂) ≅ S₃ permutes the directions, and all constraint families are GL₂-invariant, so we may assume n₁ ≥ n₂ ≥ n₃. Lemma 2 gives n_a ≤ r − mp − 2.
+- `lb/cubes.py` lists all such tuples.
+
+**Encoder checks.**
+- `lb/unit_test.py` plugs known valid schemes into the full CNF as unit clauses: ⟨2,3,4⟩ r = 20, ⟨2,3,3⟩ r = 15, ⟨2,2,3⟩ r = 11. All are SAT.
+- At r = 11 for ⟨2,2,3⟩ the solver finds models, and `lb/decode.py` decodes them into decompositions verified by expansion.
+
+**Ablation (⟨2,3,4⟩, r = 19, relaxation without the Brent equations, `--nobrent`).**
+- All cubes UNSAT with the two-sided capacities, with or without Lemma 2.
+- All cubes SAT with one-sided (Wang-style) capacities only, with or without Lemma 2.
+- So the decisive new ingredient is the **two-sided capacity**. It is a pure counting argument and needs no search over the V factors.
+- Without capacities, plain SAT on ⟨2,2,3⟩ r = 10 had not finished after 36 min. With Lemma 2 cubes only, the hardest cube took 1007 s; with capacities, every cube takes ≤ 1 s.
+
+**⟨2,4,4⟩, r = 25, same relaxation.**
+- 41 of the first 41 cubes finished are **SAT**, i.e. counting alone does not suffice.
+- Adding the joint row–row capacities (`--rowrow`, about 2.2·10⁷ clauses) still leaves cube (7,7,6,5) SAT.
+- So ⟨2,4,4⟩ needs the full Brent equations, which are hard (§5).
+
+Proof files are not committed: CNF total ≈ 1.0 GB, DRAT ≈ 54 MB. They regenerate deterministically. Per-cube SHA-256 prefixes and sizes are in `lb/runs/p2*/proofcheck.txt`.
+
 ## 4. Upper-bound search (heuristic, no claim)
 
 - `flipgraph.cpp` is a flip-graph random walk with reductions and plus-transitions. Every reported scheme is verified by full expansion.

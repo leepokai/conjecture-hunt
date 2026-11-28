@@ -7,3 +7,5 @@ lb/runs/**/*.cnf
 flipgraph
 lb/flipgen
 __pycache__/
+lb/runs/**/*.out
+lb/runs/**/*.info

@@ -112,7 +112,7 @@ def subspaces(n):
 def dimof(S):
     return len(S).bit_length() - 1
 
-def build(m, p, r, cube, cap=False, wprof=None, lexkey='UWV', lemma=0):
+def build(m, p, r, cube, cap=False, wprof=None, lexkey='UWV', lemma=0, brent=True, onesided_only=False, rowrow=False):
     E = Enc()
     n1, n2, n3, k = cube
     assert n1 + n2 + n3 + k == r
@@ -142,7 +142,7 @@ def build(m, p, r, cube, cap=False, wprof=None, lexkey='UWV', lemma=0):
     for s_ in range(r):
         E.add(flat(V[s_])); E.add(flat(W[s_]))
     # Brent equations
-    for i, j, j2, kk, k2, i2 in itertools.product(range(2), range(m), range(m), range(p), range(p), range(2)):
+    for i, j, j2, kk, k2, i2 in (itertools.product(range(2), range(m), range(m), range(p), range(p), range(2)) if brent else []):
         prods = [E.AND([U[s_][i][j], V[s_][j2][kk], W[s_][i2][k2]]) for s_ in range(r)]
         E.XOR_eq(prods, int(i == i2 and j == j2 and kk == k2))
     # lex inside groups
@@ -196,7 +196,7 @@ def build(m, p, r, cube, cap=False, wprof=None, lexkey='UWV', lemma=0):
                 lits = [in_sub(wx[(s_, x)], Q, p) for s_ in range(r)]
                 E.atmost(lits, bound)
         # two-sided: rowsp(U) in P or rowsp(W) in Q
-        for P in subs_m:
+        for P in ([] if onesided_only else subs_m):
             for Q in subs_p:
                 dP, dQ = dimof(P), dimof(Q)
                 if dP == m and dQ == p: continue
@@ -212,6 +212,23 @@ def build(m, p, r, cube, cap=False, wprof=None, lexkey='UWV', lemma=0):
                     d = in_sub(W[s_][1], Q, p) if dQ < p else E.true()
                     lits.append(E.OR([E.AND([a, b]), E.AND([c, d])]))
                 E.atmost(lits, bound)
+    if rowrow:
+        # joint row restriction X = x y^T (y in P^perp), Z = x' zeta^T (zeta in Q^perp), x.x' = 1:
+        # residual <1, m-dP, p-dQ> of rank (m-dP)(p-dQ); killed iff u^x in P or w^{x'} in Q
+        subs_m = subspaces(m); subs_p = subspaces(p)
+        dot = lambda a, b: bin(a & b).count('1') % 2
+        for x in (1, 2, 3):
+            for xp in (1, 2, 3):
+                if not dot(x, xp): continue
+                inP = {}
+                for P in subs_m:
+                    for Q in subs_p:
+                        dP, dQ = dimof(P), dimof(Q)
+                        if dP == 0 and dQ == 0: continue   # = one-sided/flattening case, implied
+                        if dP == m or dQ == p: continue
+                        bound = r - (m - dP) * (p - dQ)
+                        lits = [E.OR([in_sub(ux[(s_, x)], P, m), in_sub(wx[(s_, xp)], Q, p)]) for s_ in range(r)]
+                        E.atmost(lits, bound)
     return E
 
 if __name__ == '__main__':
@@ -220,8 +237,11 @@ if __name__ == '__main__':
     ap.add_argument('cube', help='n1,n2,n3,k'); ap.add_argument('out')
     ap.add_argument('--cap', action='store_true')
     ap.add_argument('--lemma', type=int, default=0)
+    ap.add_argument('--rowrow', action='store_true')
+    ap.add_argument('--cap1', action='store_true', help='only one-sided capacities')
+    ap.add_argument('--nobrent', action='store_true', help='drop Brent equations (sound relaxation)')
     a = ap.parse_args()
     cube = tuple(map(int, a.cube.split(',')))
-    E = build(a.m, a.p, a.r, cube, cap=a.cap, lemma=a.lemma)
+    E = build(a.m, a.p, a.r, cube, cap=a.cap, lemma=a.lemma, brent=not a.nobrent, onesided_only=a.cap1, rowrow=a.rowrow)
     E.cnf.to_file(a.out)
     print(json.dumps({'vars': E.pool.top, 'clauses': len(E.cnf.clauses)}))
