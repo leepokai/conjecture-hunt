@@ -1,0 +1,15 @@
+format <2,2,4> best_rank 14 verified 1 steps 21077 time 0.0s
+c 3 f3
+5 dd aa
+5 66 a0
+f d0 40
+c c c0
+d df 5b
+d bc b1
+1 7 f0
+1 2 f
+f 60 11
+8 cc 82
+2 70 15
+8 ff a8
+2 50 54

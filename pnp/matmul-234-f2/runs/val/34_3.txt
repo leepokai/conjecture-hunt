@@ -1,0 +1,21 @@
+format <2,3,4> best_rank 20 verified 1 steps 48946320 time 3.9s
+3f ca7 a
+5 4 15
+9 ca2 45
+24 9a7 1
+8 ccc cf
+7 aaa f
+f caa 4f
+6 4aa 55
+22 477 a9
+6 ae 15
+18 7 8
+a cc4 ed
+30 77 aa
+27 aa7 b
+18 cc0 22
+30 c00 80
+12 cf7 a8
+3 aa4 4
+20 777 3
+2 444 fc

@@ -1,0 +1,12 @@
+format <2,2,3> best_rank 11 verified 1 steps 2984 time 0.0s
+1 3f c
+8 c 33
+4 5 2
+c 4 2a
+9 14 19
+1 2d d
+3 10 14
+a 30 11
+3 38 1
+5 6 8
+8 28 31
